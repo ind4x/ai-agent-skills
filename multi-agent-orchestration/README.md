@@ -29,6 +29,7 @@ Skills for coordinating distributed multi-agent teams, CLI Agent Orchestrator (C
 | [`cao-worker-protocols`](./cao-worker-protocols/SKILL.md) | **cao-worker-protocols** | Worker-side callback and completion rules for assigned and handed-off tasks in CAO |
 | [`cao-workflow`](./cao-workflow/SKILL.md) | **cao-workflow** | Author and run CAO Python workflow scripts — multi-step, parameterized, fan-out orchestrations executed by `cao workflow run`. Use when the user wants a repeatable multi-step job (e.g. data analysis over many files, a review pipeline, a parameterized batch). Authoring ends at a validated script file; running it is a separate, user-approved step. |
 | [`migrate-workflows`](./migrate-workflows/SKILL.md) | **migrate-workflows** | Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files. |
+| [`model-router`](./model-router/SKILL.md) | **model-router** | Routes tasks from a Gemini 4 Neon orchestrator to either direct execution or a `swarm` of workers pinned to the optimal Gemini 4 model (Hydrogen, Neon, Carbon, Argon) and effort level (low, medium, high, xhigh). Activate when planning multi-step, parallel, heavy-reasoning, or domain-specialist work, or when deciding whether to delegate via `swarm` or escalate a stalled worker. |
 | [`native_swarm`](./native_swarm/SKILL.md) | **swarm** | (Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work. |
 | [`recursive-decomposition`](./recursive-decomposition/SKILL.md) | **recursive-decomposition** | Decompose dense codebase-wide, multi-document, PDF, and aggregation work even when the input fits the context window, following Recursive Language Models (Zhang, Kraska, Khattab, 2025). Use when the user asks to analyse all files, a whole repo, all docs, large PDFs, or to aggregate or multi-hop across scattered sources. Skip one file, one function, a single needle, or a one-page PDF conversion. Triggers: long context, context rot, large codebase, many files, all files, big document, multi-document, PDF, aggregate, summarize everything, codebase-wide, multi-hop, recursive, sub-agents, map-reduce. |
 | [`run-workflow`](./run-workflow/SKILL.md) | **run-workflow** | How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows). |
@@ -130,6 +131,13 @@ Skills for coordinating distributed multi-agent teams, CLI Agent Orchestrator (C
 - **Path:** [`multi-agent-orchestration/migrate-workflows/`](./migrate-workflows/)
 - **Operational Summary:**
   Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.
+
+### [`model-router`](./model-router/SKILL.md)
+
+- **Skill Identifier:** `model-router`
+- **Path:** [`multi-agent-orchestration/model-router/`](./model-router/)
+- **Operational Summary:**
+  Routes tasks from a Gemini 4 Neon orchestrator to either direct execution or a `swarm` of workers pinned to the optimal Gemini 4 model (Hydrogen, Neon, Carbon, Argon) and effort level (low, medium, high, xhigh). Activate when planning multi-step, parallel, heavy-reasoning, or domain-specialist work, or when deciding whether to delegate via `swarm` or escalate a stalled worker.
 
 ### [`native_swarm`](./native_swarm/SKILL.md)
 
