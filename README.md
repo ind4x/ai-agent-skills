@@ -1,6 +1,6 @@
 # Centralized Agent Skills Collection
 
-A curated, categorized, and fully standalone repository of **107 production-grade agent skills** formatted according to the open `SKILL.md` specification.
+A curated, categorized, and fully standalone repository of **108 production-grade agent skills** formatted according to the open `SKILL.md` specification.
 
 This collection unifies skills originating from diverse agent ecosystems—including Google Antigravity, Anthropic Claude Code plugins, Microsoft / Copilot CLI plugins, the CLI Agent Orchestrator (CAO), Playwright, Hardhat, FastAPI, and community toolkits—into a standardized, searchable library ready for version control, sharing, and immediate deployment.
 
@@ -14,19 +14,19 @@ This collection unifies skills originating from diverse agent ecosystems—inclu
 
 ## Repository Architecture & Category Matrix
 
-The collection contains **107 skills** grouped into 8 specialized categories. Each category contains its own dedicated `README.md` explaining domain principles, tool requirements, and usage instructions:
+The collection contains **108 skills** grouped into 8 specialized categories. Each category contains its own dedicated `README.md` explaining domain principles, tool requirements, and usage instructions:
 
 | Category | Directory | Skills | Domain Focus | Reference |
 | :--- | :--- | :---: | :--- | :--- |
 | **Knowledge Analysis & Reverse Engineering** | [`analysis-reverse-engineering/`](./analysis-reverse-engineering) | **7** | Skills for deep codebase knowledge graph generation, binary/web reverse engineering, and lifecycle artifact reporting. | [Category Guide](./analysis-reverse-engineering/README.md) |
-| **Code Review, Refactoring & Typings** | [`code-review-refactoring/`](./code-review-refactoring) | **20** | Skills for rigorous static analysis, diff reviews, minimal surgical changes (Ponytail philosophy), Pylance profiling, and strict type enforcement. | [Category Guide](./code-review-refactoring/README.md) |
+| **Code Review, Refactoring & Typings** | [`code-review-refactoring/`](./code-review-refactoring) | **21** | Skills for rigorous static analysis, diff reviews, minimal surgical changes (Ponytail philosophy), Pylance profiling, and strict type enforcement. | [Category Guide](./code-review-refactoring/README.md) |
 | **Design & UI/UX Engineering** | [`design-ui/`](./design-ui) | **8** | Skills for high-craft UI/UX, design systems, frontend styling, typography, animations, optical alignment, and eliminating AI aesthetic clichés. | [Category Guide](./design-ui/README.md) |
 | **Integrations, Frameworks & Connectors** | [`integrations-frameworks/`](./integrations-frameworks) | **13** | Skills for enterprise web frameworks (FastAPI, Typer), GitHub API automation, and external chat bridge integrations (Telegram, Discord, iMessage). | [Category Guide](./integrations-frameworks/README.md) |
 | **MCP & Plugin Development** | [`mcp-plugin-development/`](./mcp-plugin-development) | **25** | Skills for building, testing, and packaging Model Context Protocol (MCP) servers, plugins, hooks, tools, and agent customization rules. | [Category Guide](./mcp-plugin-development/README.md) |
 | **Multi-Agent Systems & Orchestration** | [`multi-agent-orchestration/`](./multi-agent-orchestration) | **20** | Skills for coordinating distributed multi-agent teams, CLI Agent Orchestrator (CAO) protocols, shared board swarms, and recursive decomposition. | [Category Guide](./multi-agent-orchestration/README.md) |
 | **Specialized Domains (Blockchain, Hardware, Math)** | [`specialized-domains/`](./specialized-domains) | **8** | Domain-specific skills for EVM smart contract development, embedded IoT hardware (M5Stack, Cardputer), and formal mathematical proofs. | [Category Guide](./specialized-domains/README.md) |
 | **Testing, Quality Assurance & Debugging** | [`testing-qa/`](./testing-qa) | **6** | Skills for end-to-end browser automation with Playwright, systematic root-cause investigation, and destructive action safety guards. | [Category Guide](./testing-qa/README.md) |
-| **Total** | `8 Categories` | **107 Skills** | *Full Autonomous Agent Skill Coverage* | [Master Catalog](#complete-skills-catalog) |
+| **Total** | `8 Categories` | **108 Skills** | *Full Autonomous Agent Skill Coverage* | [Master Catalog](#complete-skills-catalog) |
 
 ---
 
@@ -73,6 +73,7 @@ The complete index of all centralized skills is presented below, organized by fu
 | [`python-fact-grounded-coding`](./code-review-refactoring/python-fact-grounded-coding/SKILL.md) | **python-fact-grounded-coding** | Use when the user explicitly asks for the Python fact-grounded coding skill, or when a Python coding, debugging, explanation, or bug-fix task should be grounded in verified Pylance facts, runtime values, diagnostics, selected interpreter state, tests, or debugger evidence before changing code or reporting a conclusion. |
 | [`python-type-inference`](./code-review-refactoring/python-type-inference/SKILL.md) | **python-type-inference** | Use when the user explicitly asks for the Python type inference skill, or when a task needs the single correct type for a specific Python symbol — a function return, parameter, module-level value, or class/instance field — and that type must be verified against real code rather than guessed. This is the shared core used by the type-annotation and stub-writing skills. |
 | [`python-write-stubs`](./code-review-refactoring/python-write-stubs/SKILL.md) | **python-write-stubs** | Use when the user explicitly asks for the Python stub-writing skill, wants to create or improve `.pyi` type stubs for a third-party Python package, or needs partial stubs under a workspace `typings/` directory without modifying installed package source. Generates stubs through Pylance, resolves uncertain types with the Python type-inference skill, and validates public API, diagnostics, runtime compatibility, and type completeness. |
+| [`readme-writer`](./code-review-refactoring/readme-writer/SKILL.md) | **readme-writer** | Creates, rewrites, or standardizes project `README.md` files following the ind4x repository house style (clean prose, zero emojis/badges, ASCII architecture diagrams, structured tables, and standardized MIT License and Author footers). Activate whenever creating a new repository README, rewriting an existing README to match other projects, or auditing README consistency. |
 | [`troubleshoot`](./code-review-refactoring/troubleshoot/SKILL.md) | **troubleshoot** | Investigate unexpected chat agent behavior by analyzing direct debug logs in JSONL files. Use when users ask why something happened, why a request was slow, why tools or subagents were used or skipped, or why instructions/skills/agents did not load. |
 | [`typescript-setup`](./code-review-refactoring/typescript-setup/SKILL.md) | **typescript-setup** | How to set up a new TypeScript project |
 | [`typescript-update`](./code-review-refactoring/typescript-update/SKILL.md) | **typescript-update** | Guidance for updating to the newer versions of TypeScript. Use this when you need to upgrade TypeScript or as part of a larger dependency update process. |

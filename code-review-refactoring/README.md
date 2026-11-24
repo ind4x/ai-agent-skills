@@ -33,6 +33,7 @@ Skills for rigorous static analysis, diff reviews, minimal surgical changes (Pon
 | [`python-fact-grounded-coding`](./python-fact-grounded-coding/SKILL.md) | **python-fact-grounded-coding** | Use when the user explicitly asks for the Python fact-grounded coding skill, or when a Python coding, debugging, explanation, or bug-fix task should be grounded in verified Pylance facts, runtime values, diagnostics, selected interpreter state, tests, or debugger evidence before changing code or reporting a conclusion. |
 | [`python-type-inference`](./python-type-inference/SKILL.md) | **python-type-inference** | Use when the user explicitly asks for the Python type inference skill, or when a task needs the single correct type for a specific Python symbol — a function return, parameter, module-level value, or class/instance field — and that type must be verified against real code rather than guessed. This is the shared core used by the type-annotation and stub-writing skills. |
 | [`python-write-stubs`](./python-write-stubs/SKILL.md) | **python-write-stubs** | Use when the user explicitly asks for the Python stub-writing skill, wants to create or improve `.pyi` type stubs for a third-party Python package, or needs partial stubs under a workspace `typings/` directory without modifying installed package source. Generates stubs through Pylance, resolves uncertain types with the Python type-inference skill, and validates public API, diagnostics, runtime compatibility, and type completeness. |
+| [`readme-writer`](./readme-writer/SKILL.md) | **readme-writer** | Creates, rewrites, or standardizes project `README.md` files following the ind4x repository house style (clean prose, zero emojis/badges, ASCII architecture diagrams, structured tables, and standardized MIT License and Author footers). Activate whenever creating a new repository README, rewriting an existing README to match other projects, or auditing README consistency. |
 | [`troubleshoot`](./troubleshoot/SKILL.md) | **troubleshoot** | Investigate unexpected chat agent behavior by analyzing direct debug logs in JSONL files. Use when users ask why something happened, why a request was slow, why tools or subagents were used or skipped, or why instructions/skills/agents did not load. |
 | [`typescript-setup`](./typescript-setup/SKILL.md) | **typescript-setup** | How to set up a new TypeScript project |
 | [`typescript-update`](./typescript-update/SKILL.md) | **typescript-update** | Guidance for updating to the newer versions of TypeScript. Use this when you need to upgrade TypeScript or as part of a larger dependency update process. |
@@ -159,6 +160,13 @@ Skills for rigorous static analysis, diff reviews, minimal surgical changes (Pon
 - **Path:** [`code-review-refactoring/python-write-stubs/`](./python-write-stubs/)
 - **Operational Summary:**
   Use when the user explicitly asks for the Python stub-writing skill, wants to create or improve `.pyi` type stubs for a third-party Python package, or needs partial stubs under a workspace `typings/` directory without modifying installed package source. Generates stubs through Pylance, resolves uncertain types with the Python type-inference skill, and validates public API, diagnostics, runtime compatibility, and type completeness.
+
+### [`readme-writer`](./readme-writer/SKILL.md)
+
+- **Skill Identifier:** `readme-writer`
+- **Path:** [`code-review-refactoring/readme-writer/`](./readme-writer/)
+- **Operational Summary:**
+  Creates, rewrites, or standardizes project `README.md` files following the ind4x repository house style (clean prose, zero emojis/badges, ASCII architecture diagrams, structured tables, and standardized MIT License and Author footers). Activate whenever creating a new repository README, rewriting an existing README to match other projects, or auditing README consistency.
 
 ### [`troubleshoot`](./troubleshoot/SKILL.md)
 
