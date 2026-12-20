@@ -2,10 +2,11 @@
 name: model-router
 description: >-
   Routes tasks from a Gemini 4 Neon orchestrator to either direct execution or
-  a `swarm` of workers pinned to the optimal Gemini 4 model (Hydrogen, Neon,
-  Carbon, Argon) and effort level (low, medium, high, xhigh). Activate when
-  planning multi-step, parallel, heavy-reasoning, or domain-specialist work,
-  or when deciding whether to delegate via `swarm` or escalate a stalled worker.
+  a `swarm` of workers pinned to the optimal Gemini model (Helium, Hydrogen,
+  Neon, Carbon, Argon) and effort level (low, medium, high, xhigh). Activate
+  when planning multi-step, parallel, heavy-reasoning, or domain-specialist
+  work, or when deciding whether to delegate via `swarm` or escalate a stalled
+  worker.
 ---
 
 # Model Router (Neon Orchestrator)
@@ -19,10 +20,11 @@ level.
 
 | Model | Role | Use When | Avoid For |
 | :--- | :--- | :--- | :--- |
-| **Gemini 4 Neon** | Orchestrator & core engineering (~32% lower quota than Carbon at High) | Default daily driver: repo-level edits, refactors, standard debugging, multi-step coordination | Trivial high-volume fan-out (use Hydrogen) or extreme deadlocks (use Carbon) |
-| **Gemini 4 Hydrogen** | Fast, high-frequency execution | Batched/parallel lightweight work: boilerplate, unit test suites, dependency/config sweeps, mechanical multi-file edits, verification runs | Single quick edits (swarm cold-start costs more than doing it in Neon) or subtle concurrency/architecture bugs |
+| **Gemini 4 Neon** | Orchestrator & core engineering (~32% lower quota than Carbon at High) | Default daily driver: repo-level edits, refactors, standard debugging, multi-step coordination | Trivial high-volume fan-out (use Helium) or extreme deadlocks (use Carbon) |
+| **Gemini Helium** | Ultra-fast, token-efficient parallel executor (>40% fewer output tokens than Hydrogen; up to 2x faster coding turns at `xhigh`) | Primary choice for batched/parallel `/swarm` fan-out: boilerplate, unit test suites, dependency/config sweeps, mechanical multi-file edits, rapid iteration, verification runs | Single quick edits (swarm cold-start costs more than doing it in Neon) or deep architectural deadlocks (use Carbon) |
+| **Gemini 4 Hydrogen** | Fast everyday execution & fallback fan-out worker | Lightweight parallel tasks or routine coding/tests when Helium is unavailable or rate-limited | High-volume token-sensitive fan-out (prefer Helium), single quick edits (use Neon), or subtle concurrency/architecture bugs |
 | **Gemini 4 Carbon** | Heavyweight reasoning & escalation | Deep architectural planning, high-risk/massive migrations, or complex root-cause bugs where Neon stalls | Routine coding, simple edits, or high-volume mechanical changes |
-| **Gemini 4 Argon** | Niche domain specialist | Security/cyber audits, threat modeling, long-document, legal, or financial analysis | General daily coding (superseded by Carbon/Neon/Hydrogen) |
+| **Gemini 4 Argon** | Niche domain specialist (when available in session) | Security/cyber audits, threat modeling, long-document, legal, or financial analysis | General daily coding (superseded by Carbon/Neon/Helium/Hydrogen); fall back to Carbon if Argon is not listed by `swarm(action="models", all=true)` |
 
 ---
 
@@ -46,10 +48,10 @@ Handle Tier 0 tasks directly in **Neon**.
 | Tier | Task Profile | Execution Mode | Model & Effort | Workspace |
 | :--- | :--- | :--- | :--- | :--- |
 | **0. Bypass** | Quick fix, single-file edit, Q&A, tightly coupled work | Direct (no swarm) | **Neon** (current session) | — |
-| **1. Fast Fan-out** | Parallel mechanical edits, test writing across modules, lint/QA sweeps, scaffolding | `swarm` (`tasks` or `n`) | **Hydrogen** (`low` mechanical, `medium` code/tests) | `share` (writers) / `inherit` (verifiers) |
+| **1. Fast Fan-out** | Parallel mechanical edits, test writing across modules, lint/QA sweeps, scaffolding, rapid iteration | `swarm` (`tasks` or `n`) | **Helium** (`low` mechanical, `medium`/`high` code/tests, `xhigh` complex parallel edits); fallback **Hydrogen** (`low`/`medium`) | `share` (writers) / `inherit` (verifiers) |
 | **2. Core Engineering** | Independent parallel features, multi-module refactors, standard debugging | `swarm` | **Neon** (`medium` default, `high` tricky logic) | `share` |
-| **3. Heavy Reasoning** | Deep architecture, massive migrations, or hard bugs where Neon stalls | `swarm` (Architect or Escalation) | **Carbon** (`high` default, `xhigh` only if stuck) | `inherit` (planning) / `share` (edits) |
-| **4. Domain Specialist** | Security/cyber audit, threat model, long-doc/legal/financial synthesis | `swarm` | **Argon** (`medium` / `high`) | `inherit` (read-only) |
+| **3. Heavy Reasoning** | Deep architecture, massive migrations, or hard bugs where Neon stalls | `swarm` (Architect or Escalation) | **Carbon** (`high` default, `xhigh` only if supported & stuck) | `inherit` (planning) / `share` (edits) |
+| **4. Domain Specialist** | Security/cyber audit, threat model, long-doc/legal/financial synthesis | `swarm` | **Argon** (`medium` / `high`); fallback **Carbon** (`high`) if unavailable | `inherit` (read-only) |
 
 ### 4. Spawn the Swarm
 1. If exact model IDs are not already known in this session, call `swarm(action="models", all=true)` first and pick the exact model ID matching the chosen model and effort level.
@@ -59,8 +61,8 @@ Handle Tier 0 tasks directly in **Neon**.
    - Constraints and conventions to preserve.
    - Objective verification command(s) to run.
    - Concrete definition of done.
-4. For large or ambiguous projects, use the **Architect -> Execute** pattern: spawn a **Carbon (`high`)** worker (`workspace: "inherit"`) to produce a concrete plan/spec first, then fan out implementation to **Neon** or **Hydrogen** workers (`workspace: "share"`).
+4. For large or ambiguous projects, use the **Architect -> Execute** pattern: spawn a **Carbon (`high`)** worker (`workspace: "inherit"`) to produce a concrete plan/spec first, then fan out implementation to **Neon** or **Helium** (or **Hydrogen**) workers (`workspace: "share"`).
 
 ### 5. Escalate in Place, Verify, and Clean Up
-- **Escalate instead of restarting:** If a worker gets stuck, loops, or misses a subtle root cause, upgrade it in place using `swarm(action="model", name="<worker>", model="<higher-model>")` (Hydrogen -> Neon, or Neon -> Carbon `high`/`xhigh`) with a brief explanation. Do not `kill` and re-`add`—preserving its conversation history avoids re-reading the codebase.
+- **Escalate instead of restarting:** If a worker gets stuck, loops, or misses a subtle root cause, upgrade it in place using `swarm(action="model", name="<worker>", model="<higher-model>")` (Helium/Hydrogen -> Neon, or Neon -> Carbon `high`/`xhigh`) with a brief explanation. Do not `kill` and re-`add`—preserving its conversation history avoids re-reading the codebase.
 - **Land before killing:** Review and merge worker changes from `share`/`branch` workspaces and run final verification before calling `swarm(action="kill", name="<worker>")`.
