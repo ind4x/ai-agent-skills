@@ -1,20 +1,35 @@
-# Centralized Agent Skills Collection
+# ai-agent-skills
 
-A curated, categorized, and fully standalone repository of **108 production-grade agent skills** formatted according to the open `SKILL.md` specification.
+A library of 108 agent skills, sorted into 8 category folders. Each skill is a standalone directory with a `SKILL.md` file in the open Agent Skills format, so you can link or copy only the ones you want.
 
-This collection unifies skills originating from diverse agent ecosystems—including Google Antigravity, Anthropic Claude Code plugins, Microsoft / Copilot CLI plugins, the CLI Agent Orchestrator (CAO), Playwright, Hardhat, FastAPI, and community toolkits—into a standardized, searchable library ready for version control, sharing, and immediate deployment.
-
----
-
-## Curatorial Disclaimer & Attribution
-
-> **Notice:** The skills contained in this repository were **not originally authored by me**. They have been collected, curated, sanitized, organized into domain-specific hierarchies, and dereferenced into standalone portable directories by **Youssef Fellah ([ind4x_](https://github.com/ind4x))** to centralize tooling and facilitate public sharing. Full credit and intellectual property remain with the respective authors, contributors, and engineering teams at Google, Anthropic, Microsoft, the CAO project, and open-source communities.
+Most of these skills were written by other people. This repository is a curated mirror, not an original work. See the disclaimer below.
 
 ---
 
-## Repository Architecture & Category Matrix
+## Disclaimer and attribution
 
-The collection contains **108 skills** grouped into 8 specialized categories. Each category contains its own dedicated `README.md` explaining domain principles, tool requirements, and usage instructions:
+> **Notice:** The skills in this repository were **not originally authored by me**. I collected, curated, sanitized, sorted into domain folders, and dereferenced them into standalone portable directories (Youssef Fellah, [ind4x_](https://github.com/ind4x)) to centralize tooling and make it easier to share. Credit and intellectual property remain with the original authors, contributors, and engineering teams: Google, Anthropic, Microsoft, the CAO project, and the open-source communities behind Playwright, Hardhat, FastAPI, and other toolkits.
+
+This repository has no LICENSE file. Each skill stays under whatever terms its original authors set. Check the upstream source of a skill before reusing it outside personal use.
+
+---
+
+## How the repository is organized
+
+The top level holds 8 category folders. Each category folder has its own `README.md` with domain notes, tool requirements, and usage. Each skill folder inside a category has a `SKILL.md`.
+
+```text
+ai-agent-skills/
+├── <category>/
+│   ├── README.md          # category guide
+│   └── <skill-name>/
+│       └── SKILL.md       # skill definition (plus any bundled files)
+└── README.md              # this file
+```
+
+## Categories
+
+Category counts and entry points:
 
 | Category | Directory | Skills | Domain Focus | Reference |
 | :--- | :--- | :---: | :--- | :--- |
@@ -208,54 +223,48 @@ The complete index of all centralized skills is presented below, organized by fu
 
 ---
 
-## How to Share and Deploy
+---
 
-### 1. Publishing to GitHub
+## Installing skills
 
-To publish this centralized collection to your GitHub profile:
+Clone the repository once, then link or copy individual skills into the skills directory your agent reads. The examples assume the clone lives at `~/ai-agent-skills`.
 
 ```bash
-cd ~/ai-agent-skills
-git init
-git add .
-git commit -m "feat: initial release of centralized and categorized agent skills library"
-git branch -M main
-git remote add origin git@github.com:ind4x/<repo-name>.git
-git push -u origin main
+git clone https://github.com/ind4x/ai-agent-skills.git ~/ai-agent-skills
 ```
 
-### 2. Loading into Google Antigravity / Gemini CLI
+### Google Antigravity / Gemini CLI
 
-Link individual skills or an entire category into your global Antigravity skills directory (`~/.gemini/skills/`):
+Link a skill, or a whole category, into `~/.gemini/skills/`:
 
 ```bash
-# Link a single skill
+# One skill
 ln -s ~/ai-agent-skills/design-ui/impeccable ~/.gemini/skills/impeccable
 
-# Link an entire category
+# A whole category
 ln -s ~/ai-agent-skills/design-ui/* ~/.gemini/skills/
 ```
 
-### 3. Loading into Anthropic Claude Code
+### Claude Code
 
-Claude Code supports custom project-level and user-level skills in `.claude/skills/`:
+Copy a skill into the project-level or user-level `.claude/skills/` directory:
 
 ```bash
 mkdir -p .claude/skills
 cp -r ~/ai-agent-skills/code-review-refactoring/code-reviewer .claude/skills/
 ```
 
-### 4. Loading into CLI Agent Orchestrator (CAO)
+### CLI Agent Orchestrator (CAO)
 
-Register skills with CAO via its built-in skill management toolchain:
+Register a skill with the CAO skill toolchain:
 
 ```bash
 cao skills link ~/ai-agent-skills/multi-agent-orchestration/cao-workflow
 ```
 
-### 5. Loading into GitHub Copilot CLI & VSCode Agent
+### GitHub Copilot CLI and VS Code agent
 
-Place skills in the `.github/skills/` directory of your target repository:
+Place skills in the `.github/skills/` directory of the target repository:
 
 ```bash
 mkdir -p .github/skills
@@ -264,8 +273,12 @@ cp -r ~/ai-agent-skills/testing-qa/playwright-cli .github/skills/
 
 ---
 
-## Author & Curator
+## Author
 
-- **Curator & Maintainer:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
-- **Portfolio & Repositories:** [github.com/ind4x](https://github.com/ind4x)
-- **Specification:** Open Agent Skills (`SKILL.md` format)
+Youssef Fellah ([ind4x_](https://github.com/ind4x)): https://github.com/ind4x. Curator and maintainer of this collection, not the author of the skills in it.
+
+---
+
+## Collaborators
+
+There are no external collaborators yet. Issues and pull requests are welcome.
