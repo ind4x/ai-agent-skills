@@ -1,14 +1,12 @@
-# Code Review, Refactoring & Typings
+# Code Review, Refactoring and Typings
 
-Skills for rigorous static analysis, diff reviews, minimal surgical changes (Ponytail philosophy), Pylance profiling, and strict type enforcement.
+Twenty-one skills for reviewing diffs, keeping changes minimal, maintaining Python and TypeScript toolchains, adding type annotations or stubs, and writing clean project documentation. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Surgical diffs and boy scout rule: localized cleanups without gratuitous rewrites or expanded blast radiuses.
-- Strict typing and static contract enforcement for both modern TypeScript and Python ecosystems.
-- Pragmatic complexity control: eliminating boilerplate, deferring premature optimizations, and maintaining high testability.
+- **Reviews and minimal diffs:** Local and PR code reviews (`code-reviewer`) alongside the `ponytail` suite for small, low-bloat changes, repo audits, and debt tracking.
+- **Python static analysis and runtime maintenance:** Pylance-backed refactoring, profiling, type inference, inline annotations, `.pyi` stub generation, fact-grounded debugging, and adding or dropping Python version support.
+- **TypeScript, documentation, and diagnostics:** TypeScript project setup and upgrades, documentation and README authoring (`docs-writer`, `readme-writer`), and agent debug-log troubleshooting (`troubleshoot`).
 
 ---
 
@@ -191,20 +189,14 @@ Skills for rigorous static analysis, diff reviews, minimal surgical changes (Pon
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link individual skills into your Gemini/Antigravity skills directory, or copy them into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/code-review-refactoring/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/code-review-refactoring/code-reviewer ~/.gemini/skills/code-reviewer
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/code-review-refactoring/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/code-review-refactoring/ponytail .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

@@ -1,14 +1,12 @@
-# Knowledge Analysis & Reverse Engineering
+# Knowledge Analysis and Reverse Engineering
 
-Skills for deep codebase knowledge graph generation, binary/web reverse engineering, and lifecycle artifact reporting.
+Seven skills for turning codebases and binaries into structured knowledge, building interactive HTML explorers, and generating session or project status reports. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Knowledge graph extraction: AST parsing, god node discovery, community clustering, and graph query traversal.
-- Forensic artifact analysis: static disassembly, JavaScript runtime unpacking, and network protocol inspection.
-- Comprehensive reporting: persistent session documentation, task receipt logging, and structured deliverables.
+- **Codebase and artifact analysis:** Building persistent knowledge graphs with `graphify` and inspecting compiled, packaged, or web-delivered targets with `reverse-engineer-anything`.
+- **Interactive exploration:** Scaffolding single-file HTML playgrounds (`playground`) and Copilot extension canvases (`create-canvas`).
+- **Status and usage reporting:** Publishing multi-workstream status pages (`project-artifact`) and mining local Claude Code session transcripts (`receipts`, `session-report`).
 
 ---
 
@@ -79,20 +77,14 @@ Skills for deep codebase knowledge graph generation, binary/web reverse engineer
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a single skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/analysis-reverse-engineering/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/analysis-reverse-engineering/graphify ~/.gemini/skills/graphify
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/analysis-reverse-engineering/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/analysis-reverse-engineering/reverse-engineer-anything .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

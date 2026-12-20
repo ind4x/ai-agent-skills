@@ -1,14 +1,11 @@
-# Testing, Quality Assurance & Debugging
+# Testing, Quality Assurance and Debugging
 
-Skills for end-to-end browser automation with Playwright, systematic root-cause investigation, and destructive action safety guards.
+Six skills for browser automation and trace inspection with Playwright, systematic web QA, root-cause debugging, and destructive-command safety guards. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Root-cause isolation: systematic bug recreation, log inspection, and reproducible diagnostic verifications.
-- Automated headless browser validation across desktop and mobile viewports with screenshot assertions.
-- Safety-first operation: guard mechanisms preventing accidental execution of destructive shell commands or unverified migrations.
+- **Playwright testing and diagnostics:** CLI-driven browser automation (`playwright-cli`), story-gallery component testing for React and Vue (`playwright-component-testing`), and command-line trace inspection (`playwright-trace`).
+- **QA, debugging, and safety:** End-to-end web QA and bug fixing (`qa`), root-cause investigation (`investigate`), and directory-scoped edit/command safety checks (`guard`).
 
 ---
 
@@ -76,20 +73,14 @@ Skills for end-to-end browser automation with Playwright, systematic root-cause 
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code or GitHub Copilot project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/testing-qa/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/testing-qa/investigate ~/.gemini/skills/investigate
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/testing-qa/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/testing-qa/playwright-cli .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

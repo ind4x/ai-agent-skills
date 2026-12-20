@@ -1,14 +1,12 @@
-# MCP & Plugin Development
+# MCP and Plugin Development
 
-Skills for building, testing, and packaging Model Context Protocol (MCP) servers, plugins, hooks, tools, and agent customization rules.
+Twenty-five skills for authoring Model Context Protocol (MCP) servers and bundles, building plugins, hooks, commands, and skills, and migrating or auditing agent customizations across Claude Code, Antigravity, and VS Code. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Standardized MCP architecture: JSON-RPC server development, tool definitions, resource schemas, and prompt templates.
-- Plugin lifecycle management: configuration schemas, lifecycle hooks, permission manifests, and marketplace integration.
-- Extensible agent customization: defining robust custom skills, sidecars, and system instructions.
+- **MCP servers and packaging:** Designing and building MCP servers, UI apps, and self-contained `.mcpb` bundles (`build-mcp-server`, `build-mcp-app`, `build-mcpb`, `mcp-apps-builder`, `mcp-integration`).
+- **Plugins, hooks, and skills:** Authoring plugin manifests, settings, lifecycle hooks, slash commands, subagents, and reusable skills (`plugin`, `plugin-structure`, `plugin-settings`, `hook-development`, `hookify-writing-rules`, `command-development`, `agent-development`, `skill-creator`, `skill-development`, plus reference templates).
+- **Platform customization and security:** Antigravity and VS Code customization guides and migrations (`agy-customizations`, `antigravity_guide`, `agent-customization`, `migrate-agent-settings`, `migrate-customizations`, `ui-plugin-navigation`), plus Claude Code maintenance and security scanning (`claude-automation-recommender`, `claude-md-improver`, `claude-security`).
 
 ---
 
@@ -225,20 +223,14 @@ Skills for building, testing, and packaging Model Context Protocol (MCP) servers
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/mcp-plugin-development/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/mcp-plugin-development/build-mcp-server ~/.gemini/skills/build-mcp-server
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/mcp-plugin-development/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/mcp-plugin-development/skill-creator .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

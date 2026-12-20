@@ -1,14 +1,12 @@
-# Multi-Agent Systems & Orchestration
+# Multi-Agent Systems and Orchestration
 
-Skills for coordinating distributed multi-agent teams, CLI Agent Orchestrator (CAO) protocols, shared board swarms, and recursive decomposition.
+Twenty skills for running multi-agent teams, operating CLI Agent Orchestrator (CAO) sessions and workflows, routing tasks across models, and decomposing large analytical problems. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Supervisor-worker governance: strict separation of duties, role routing, and deterministic state transitions.
-- Parallel swarm collaboration using shared message boards with passive reactive wakeups.
-- Recursive language model decomposition for dense, repository-wide, or multi-hop analytical problems.
+- **CLI Agent Orchestrator (CAO):** Agent routing, session management and liveness checks, supervisor/worker protocols, durable memory, cross-run learning, Python workflow scripts, MCP Apps views, and CAO plugin or provider authoring.
+- **Swarms and model routing:** Parallel board-coordinated swarms (`native_swarm`, `swarm_monitor`, `swarm_narrator`), Gemini 4 task routing (`model-router`), and dynamic workflow scripts (`run-workflow`, `migrate-workflows`).
+- **Decomposition and automation:** Recursive decomposition for large codebases or document sets (`recursive-decomposition`), structured spec authoring (`spec`), and scheduled background tasks (`automation`).
 
 ---
 
@@ -184,20 +182,17 @@ Skills for coordinating distributed multi-agent teams, CLI Agent Orchestrator (C
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, copy it into Claude Code, or register CAO skills directly with `cao`:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/multi-agent-orchestration/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/multi-agent-orchestration/model-router ~/.gemini/skills/model-router
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/multi-agent-orchestration/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/multi-agent-orchestration/recursive-decomposition .claude/skills/
+
+# Register a CAO skill with the CAO toolchain
+cao skills link ~/ai-agent-skills/multi-agent-orchestration/cao-workflow
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

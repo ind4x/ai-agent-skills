@@ -1,14 +1,12 @@
 # Specialized Domains (Blockchain, Hardware, Math)
 
-Domain-specific skills for EVM smart contract development, embedded IoT hardware (M5Stack, Cardputer), and formal mathematical proofs.
+Eight domain-specific skills covering Hardhat 3 smart contract development, M5Stack ESP32 embedded provisioning, and rigorous mathematical proof workflows. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- EVM smart contract security: deterministic compilation, automated unit testing with Viem/Ethers, and gas profiling.
-- Embedded firmware hacking: ESP32 development, serial terminal debugging, and peripheral sensor integration.
-- Formal mathematical reasoning: step-by-step theorem proving, Olympiad problem solving, and rigorous deduction.
+- **Smart contracts (Hardhat 3):** Core Hardhat 3 test and network workflows (`hardhat`) paired with toolbox-specific guidance for Ethers/Mocha (`hardhat-toolbox-mocha-ethers`) or Viem (`hardhat-toolbox-viem`).
+- **Embedded hardware (M5Stack / ESP32):** First-time USB onboarding and UIFlow 2.0 flashing (`m5-onboard`) and iterative MicroPython app development on Cardputer-Adv (`cardputer-buddy`).
+- **Mathematical reasoning:** Adversarial proof verification for competition math (`math-olympiad`), multi-round judge/worker proof search (`siege`), and staged single-session proof development (`solo`).
 
 ---
 
@@ -89,20 +87,14 @@ Domain-specific skills for EVM smart contract development, embedded IoT hardware
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/specialized-domains/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/specialized-domains/hardhat ~/.gemini/skills/hardhat
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/specialized-domains/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/specialized-domains/math-olympiad .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

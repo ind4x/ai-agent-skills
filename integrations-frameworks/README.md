@@ -1,14 +1,12 @@
-# Integrations, Frameworks & Connectors
+# Integrations, Frameworks and Connectors
 
-Skills for enterprise web frameworks (FastAPI, Typer), GitHub API automation, and external chat bridge integrations (Telegram, Discord, iMessage).
+Thirteen skills covering Python web and CLI frameworks, MCP Apps UI integration, permissioned GitHub access, and external chat channel bridges. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- Production-grade API patterns: OpenAPI schemas, async route handlers, dependency injection, and Pydantic validation.
-- Declarative CLI construction using type hints, rich terminal outputs, and robust argument parsing.
-- Multi-channel conversational bridge management with secure authentication and bi-directional message routing.
+- **Python frameworks:** Current patterns and conventions for `fastapi` APIs and `typer` command-line tools.
+- **MCP Apps:** Creating interactive MCP Apps, adding UI views to existing MCP servers, wrapping standalone web apps, and migrating from the OpenAI Apps SDK (`create-mcp-app`, `add-app-to-server`, `convert-web-app`, `migrate-oai-app`).
+- **Chat bridges and GitHub:** Channel setup and access-policy management for Discord, Telegram, and iMessage, plus permissioned GitHub CLI workflows (`permissioned-github`).
 
 ---
 
@@ -133,20 +131,14 @@ Skills for enterprise web frameworks (FastAPI, Typer), GitHub API automation, an
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/integrations-frameworks/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/integrations-frameworks/fastapi ~/.gemini/skills/fastapi
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/integrations-frameworks/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/integrations-frameworks/create-mcp-app .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.

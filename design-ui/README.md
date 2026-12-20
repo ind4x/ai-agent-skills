@@ -1,14 +1,12 @@
-# Design & UI/UX Engineering
+# Design and UI/UX Engineering
 
-Skills for high-craft UI/UX, design systems, frontend styling, typography, animations, optical alignment, and eliminating AI aesthetic clichés.
+Eight skills for frontend visual direction, design systems, interaction polish, removing generic AI UI clichés, and rendering interactive widgets or live agent dashboards. See the [main catalog](../README.md) for the rest of the collection.
 
----
+## What this category covers
 
-## Category Principles & Scope
-
-- High-craft frontend execution: concentric border radii, subtle elevation shadows, optical alignment, and balanced text wrapping.
-- Elimination of generic AI design slop: removal of unnecessary badges, synthetic gradients, decorative noise, and low-contrast palettes.
-- Systematic design token integration with curated palettes (e.g., Sanzō Wada dictionary) and strict accessibility standards.
+- **Visual craft and critique:** Aesthetic direction, layout hierarchy, typography, and design-system guidance (`frontend-design`, `impeccable`, `opendesign`, `ui-ux-pro-max`).
+- **Detail polish and anti-cliché rules:** Micro-interactions, optical alignment, concentric radii, and stripping out decorative clutter (`make-interfaces-feel-better`, `unslop-ai-design`).
+- **Agent-rendered UI:** Inline interactive HTML widgets (`generative_ui`) and schema-constrained AG-UI dashboard components (`agui-author`).
 
 ---
 
@@ -87,20 +85,14 @@ Skills for high-craft UI/UX, design systems, frontend styling, typography, anima
 
 ---
 
-## Usage & Integration
+## Using these skills
 
-To integrate these skills into an agent workspace or CLI:
+Link a skill into your Gemini/Antigravity skills directory, or copy it into a Claude Code project:
 
 ```bash
-# Symlink an individual skill into your agent skills path
-ln -s ~/ai-agent-skills/design-ui/<skill-name> ~/.gemini/skills/<skill-name>
+# Symlink a skill for Gemini CLI / Antigravity
+ln -s ~/ai-agent-skills/design-ui/impeccable ~/.gemini/skills/impeccable
 
-# Or copy into Claude Code project skills
-cp -r ~/ai-agent-skills/design-ui/<skill-name> .claude/skills/
+# Copy a skill into Claude Code project skills
+cp -r ~/ai-agent-skills/design-ui/unslop-ai-design .claude/skills/
 ```
-
----
-
-## Attribution & Curatorial Notice
-
-The skills in this category were curated, structured, and dereferenced by Youssef Fellah ([ind4x_](https://github.com/ind4x)) from official repositories, platform plugins, and community tools. Original copyrights and intellectual property belong to their respective authors.
