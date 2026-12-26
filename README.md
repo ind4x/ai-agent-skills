@@ -1,18 +1,19 @@
 # AI Agent Skills
 
-A curated, pruned library of **44 standalone agent skills** in the open `SKILL.md` format, combining original skills authored by `ind4x` with selected third-party skills actively used across software engineering, UI design, testing, MCP authoring, Web3, and multi-agent workflows.
+A curated, pruned library of **45 standalone agent skills** in the open `SKILL.md` format, combining original skills authored by `ind4x` with selected third-party skills actively used across software engineering, UI design, testing, MCP authoring, Web3, and multi-agent workflows.
 
 Built-in platform internals, template stubs, chat bridges, and unrelated domain dumps are intentionally excluded so the collection stays focused and usable.
 
 ## Attribution Notice
 
-Only the four skills listed under **Authored by ind4x** below are original works. The remaining third-party skills are curated from open-source ecosystems (Google, Anthropic, Microsoft, Hardhat, Playwright, FastAPI, Typer, and independent contributors) and organized here as portable directories. All credit and intellectual property remain with their respective authors. This repository does not carry an overarching license file.
+Only the five skills listed under **Authored by ind4x** below are original works. The remaining third-party skills are curated from open-source ecosystems (Google, Anthropic, Microsoft, Hardhat, Playwright, FastAPI, Typer, and independent contributors) and organized here as portable directories. All credit and intellectual property remain with their respective authors. This repository does not carry an overarching license file.
 
 ## Authored by ind4x
 
 | Skill | Standalone Repo | Summary |
 | :--- | :--- | :--- |
 | [`design-sources`](./design-ui/design-sources/SKILL.md) | [design-sources](https://github.com/ind4x/design-sources) | Curated web design reference directory and pre-design sourcing workflow. |
+| [`dev-team`](./multi-agent-orchestration/dev-team/SKILL.md) | [dev-team](https://github.com/ind4x/dev-team) | Orchestrates a 16-persona software engineering team via subagents with explicit tool boundaries and handoff contracts. |
 | [`model-router`](./multi-agent-orchestration/model-router/SKILL.md) | [model-router](https://github.com/ind4x/model-router) | Routes orchestrator tasks to direct execution or swarm workers across Helium, Hydrogen, Neon, Carbon, and Argon. |
 | [`readme-writer`](./code-review-refactoring/readme-writer/SKILL.md) | [readme-writer](https://github.com/ind4x/readme-writer) | Creates, rewrites, and standardizes project README.md files. |
 | [`unslop-ai-design`](./design-ui/unslop-ai-design/SKILL.md) | [unslop-ai-design](https://github.com/ind4x/unslop-ai-design) | Strict 20-rule design rubric for eliminating AI frontend clichés and visual clutter. |
@@ -26,7 +27,7 @@ Only the four skills listed under **Authored by ind4x** below are original works
 | **Design and UI Engineering** | 7 | Curated design references, anti-slop quality rubrics, UI polish rules, and frontend design systems. | [README](./design-ui/README.md) |
 | **Integrations and Frameworks** | 2 | Focused Python backend and CLI framework workflows for FastAPI and Typer. | [README](./integrations-frameworks/README.md) |
 | **MCP and Plugin Development** | 10 | Building MCP servers, MCP apps, agent plugins, hooks, commands, and reusable `SKILL.md` skills. | [README](./mcp-plugin-development/README.md) |
-| **Multi-Agent Orchestration** | 3 | Model routing across worker tiers, recursive task decomposition, and spec-driven planning. | [README](./multi-agent-orchestration/README.md) |
+| **Multi-Agent Orchestration** | 4 | Multi-role dev-team orchestration, model routing across worker tiers, recursive task decomposition, and spec-driven planning. | [README](./multi-agent-orchestration/README.md) |
 | **Specialized Domains (Web3)** | 3 | Hardhat smart contract development with ethers.js/Mocha and viem toolboxes. | [README](./specialized-domains/README.md) |
 | **Testing, QA, and Debugging** | 6 | Playwright browser/component automation, trace inspection, root-cause debugging, and safety guards. | [README](./testing-qa/README.md) |
 
@@ -93,6 +94,7 @@ Only the four skills listed under **Authored by ind4x** below are original works
 
 | Skill | Summary |
 | :--- | :--- |
+| [`dev-team`](./multi-agent-orchestration/dev-team/SKILL.md) | Orchestrates a multi-role software engineering team using specialized subagent personas (product-spec, architect, api-designer, backend, frontend, mobile, database, ai-ml, devops, security, qa... |
 | [`model-router`](./multi-agent-orchestration/model-router/SKILL.md) | Routes tasks from a Gemini 4 Neon orchestrator to either direct execution or a `swarm` of workers pinned to the optimal Gemini model (Helium, Hydrogen, Neon, Carbon, Argon) and effort level... |
 | [`recursive-decomposition`](./multi-agent-orchestration/recursive-decomposition/SKILL.md) | Decompose dense codebase-wide, multi-document, PDF, and aggregation work even when the input fits the context window, following Recursive Language Models (Zhang, Kraska, Khattab, 2025). Use... |
 | [`spec`](./multi-agent-orchestration/spec/SKILL.md) | Turn vague intent into a precise, executable spec in five phases. (gstack) |
